@@ -1,0 +1,15 @@
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { ToastModule } from 'primeng/toast';
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet, ToastModule],
+  template: `
+    <router-outlet />
+    <p-toast position="top-right" />
+  `,
+})
+export class AppComponent {
+  title = 'ng-talk-app';
+}

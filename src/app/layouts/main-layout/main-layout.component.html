@@ -1,0 +1,19 @@
+<app-navbar></app-navbar>
+<div class="layout-container">
+  <aside class="sidebar">
+    <div class="sidebar-content">
+      <nav class="nav-menu">
+        <a *ngFor="let item of menuItems" class="nav-item">
+          <i [class]="item.icon"></i>
+          <span>{{ item.label }}</span>
+        </a>
+      </nav>
+
+      <p-button label="Post" styleClass="post-button" [rounded]="true"> </p-button>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+</div>
