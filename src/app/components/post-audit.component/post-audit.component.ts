@@ -7,86 +7,8 @@ import { StyleClassModule } from 'primeng/styleclass';
   selector: 'app-post-audit',
   standalone: true,
   imports: [CommonModule, TagModule, StyleClassModule],
-  template: `
-    <div class="audit-container">
-      <div class="audit-header">
-        <h4 class="audit-title">Wynik audytu i uzasadnienie</h4>
-        <p-tag [value]="auditStatus()" [severity]="getSeverity()" [rounded]="true"></p-tag>
-      </div>
-
-      <div class="audit-details">
-        <div class="detail-item">
-          <i
-            [class]="getCheckIcon(!auditData.isDisformative())"
-            pStyleClass="@next"
-            toggleIcon="pi-info-circle"
-          ></i>
-          <span class="detail-value">
-            {{
-              !auditData.isDisformative()
-                ? 'Post napisany zgodnie z faktami.'
-                : 'Post może zawierać nieścisłe informacje.'
-            }}
-          </span>
-        </div>
-      </div>
-    </div>
-  `,
-  styles: [
-    `
-      :host {
-        display: block;
-        width: 100%;
-        padding: 0;
-        margin-top: 1rem;
-        border-top: 1px solid var(--surface-d);
-      }
-
-      .audit-container {
-        padding: 1rem 0;
-        width: 100%;
-      }
-
-      .audit-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 0.75rem;
-      }
-
-      .audit-title {
-        font-size: 1.15rem;
-        font-weight: 600;
-        color: var(--text-color-secondary);
-        margin: 0;
-      }
-
-      .audit-details {
-        display: flex;
-        width: 100%;
-        justify-content: space-between;
-        gap: 0.5rem 1rem;
-        padding-top: 0.5rem;
-      }
-
-      .detail-item {
-        display: flex;
-        align-items: center;
-        gap: 0.5rem;
-      }
-
-      .detail-label {
-        font-weight: 500;
-        color: var(--text-color-secondary);
-        font-size: 0.9rem;
-      }
-
-      .detail-value {
-        font-size: 0.9rem;
-        color: var(--text-color);
-      }
-    `,
-  ],
+  templateUrl: './post-audit.component.html',
+  styleUrls: ['./post-audit.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PostAuditComponent {

@@ -10,6 +10,4 @@ import { ToastModule } from 'primeng/toast';
     <p-toast position="top-right" />
   `,
 })
-export class AppComponent {
-  title = 'ng-talk-app';
-}
+export class AppComponent {}
