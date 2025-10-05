@@ -26,13 +26,13 @@
   <div class="filter-actions">
     <div class="filter-chips">
       <p-chip
-        label="Verified only"
+        label="Tylko zweryfikowani"
         [class]="showVerifiedOnly() ? 'chip-active' : 'chip-inactive'"
         (click)="toggleVerifiedFilter()"
       ></p-chip>
 
       <p-chip
-        label="With Images"
+        label="Z obrazami"
         [class]="contentTypes().includes('images') ? 'chip-active' : 'chip-inactive'"
         (click)="toggleContentType('images')"
       ></p-chip>
@@ -45,7 +45,7 @@
       (click)="clearAllFilters()"
       [disabled]="!showVerifiedOnly() || !contentTypes().includes('images')"
     >
-      Clear all
+      Wyczyść wszystkie
     </button>
   </div>
 </div>

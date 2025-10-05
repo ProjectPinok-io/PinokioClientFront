@@ -1,7 +1,4 @@
 <div class="landing-container">
-      <header class="feed-header">
-        <h1>Top viewed posts</h1>
-      </header>
       <app-post-filter (filterChange)="onFilterChange($event)" />
       <div class="feed">
         @for (post of displayedPosts(); track post.id) {

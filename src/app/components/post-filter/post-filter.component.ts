@@ -28,10 +28,10 @@ export class PostFilterComponent {
       icon: string;
     }[]
   >([
-    { label: ' Most Recent', value: 'recent', icon: 'pi pi-clock' },
-    { label: ' Most Liked', value: 'likes', icon: 'pi pi-heart' },
-    { label: ' Most Retweeted', value: 'retweets', icon: 'pi pi-refresh' },
-    { label: ' Most Replies', value: 'replies', icon: 'pi pi-comment' },
+    { label: ' Najnowsze', value: 'recent', icon: 'pi pi-clock' },
+    { label: ' Najczęściej lubiane', value: 'likes', icon: 'pi pi-heart' },
+    { label: ' Najczęściej udostępniane', value: 'retweets', icon: 'pi pi-refresh' },
+    { label: ' Najwięcej odpowiedzi', value: 'replies', icon: 'pi pi-comment' },
   ]);
   readonly showVerifiedOnly = signal(false);
   readonly contentTypes = signal<string[]>([]);
