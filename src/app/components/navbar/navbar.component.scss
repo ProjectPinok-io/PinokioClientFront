@@ -5,14 +5,14 @@ nav {
   align-items: center;
   justify-content: space-between;
   width: 100%;
-  padding: 0.5rem 1rem;
+  padding: 0.1rem;
   box-shadow: 0 80px rgba(0, 0, 0, 0.1);
 
   .header-name {
     color: #fff;
+    font-size: large;
   }
 
-  // Responsive design
   @media (min-width: 768px) {
     padding: 1rem 1.5rem;
   }

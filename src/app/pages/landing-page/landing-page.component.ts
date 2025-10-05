@@ -5,10 +5,18 @@ import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { Post } from '../../models/post.model';
 import { PostFilterComponent } from '../../components/post-filter/post-filter.component';
+import { OpinionPopoverComponent } from '../../components/opinion-popover/opinion-popover.component';
 
 @Component({
   selector: 'app-landing-page',
-  imports: [CommonModule, CardModule, PostFilterComponent, AvatarModule, ButtonModule],
+  imports: [
+    CommonModule,
+    OpinionPopoverComponent,
+    CardModule,
+    PostFilterComponent,
+    AvatarModule,
+    ButtonModule,
+  ],
   templateUrl: './landing-page.component.html',
   styleUrls: ['./landing-page.component.scss'],
 })

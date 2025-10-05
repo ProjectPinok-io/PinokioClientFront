@@ -5,8 +5,8 @@
       <app-post-filter (filterChange)="onFilterChange($event)" />
       <div class="feed">
         @for (post of displayedPosts(); track post.id) {
-          <article class="post">
-            <p-card [style]="{ width: '100%' }">
+          <article>
+            <p-card class="post" [style]="{ width: '100%', background: '#fff' }">
               <p-avatar
                 [image]="post.author.avatar"
                 shape="circle"
@@ -52,6 +52,8 @@
                   <button class="action-btn share-btn">
                     <i class="pi pi-share-alt"></i>
                   </button>
+
+                  <app-opinion-popover></app-opinion-popover>
                 </div>
               </div>
             </p-card>

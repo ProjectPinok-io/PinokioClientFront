@@ -22,8 +22,32 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
   styleUrls: ['./main-layout.component.scss'],
 })
 export class MainLayoutComponent {
+  isCollapsed = false;
+  isHidden = false;
+
   menuItems = [
     { label: 'Home', icon: 'pi pi-home' },
     { label: 'Profile', icon: 'pi pi-user' },
   ];
+
+  onResize(event: any) {
+    this.updateSidebarState(event.target.innerWidth);
+  }
+
+  updateSidebarState(width: number) {
+    if (width < 768) {
+      this.isHidden = true;
+      this.isCollapsed = false;
+    } else if (width < 1024) {
+      this.isHidden = false;
+      this.isCollapsed = true;
+    } else {
+      this.isHidden = false;
+      this.isCollapsed = false;
+    }
+  }
+
+  toggleSidebar() {
+    this.isCollapsed = !this.isCollapsed;
+  }
 }

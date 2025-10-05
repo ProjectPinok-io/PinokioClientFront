@@ -7,18 +7,76 @@
 }
 
 .sidebar {
-  width: 275px;
+  width: 200px;
   padding: 0 12px;
   border-right: 1px solid #b7cdd3;
   position: sticky;
   top: 0;
   height: 100vh;
+  transition:
+    width 0.3s ease,
+    padding 0.3s ease;
 
-  @media (max-width: 1024px) {
+  .collapse-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.3rem;
+    padding: 8px;
+    margin-bottom: 12px;
+    align-self: flex-end;
+    transition: transform 0.3s ease;
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 12px 16px;
+    border-radius: 9999px;
+    font-size: 20px;
+    color: #0f1419;
+    cursor: pointer;
+    transition:
+      background-color 0.2s,
+      gap 0.3s;
+
+    i {
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+
+    span {
+      transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease;
+    }
+
+    &:hover {
+      background-color: #f7f9f9;
+    }
+  }
+
+  .post-button {
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  &.collapsed {
     width: 88px;
+    padding: 0 6px;
+
+    .nav-item {
+      gap: 8px;
+    }
 
     .nav-item span {
-      display: none;
+      opacity: 0;
+      visibility: hidden;
     }
 
     .post-button {
@@ -31,7 +89,7 @@
     }
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 600px) {
     display: none;
   }
 }
@@ -77,25 +135,6 @@
   }
 }
 
-.post-button {
-  margin-top: 16px;
-  width: 100%;
-
-  ::ng-deep {
-    .p-button {
-      background-color: #1da1f2;
-      border-color: #1da1f2;
-      padding: 16px;
-      font-size: 17px;
-      font-weight: 700;
-
-      &:hover {
-        background-color: #1a91da;
-      }
-    }
-  }
-}
-
 .main-content {
   flex: 1;
   min-width: min-content;
@@ -106,76 +145,4 @@
     max-width: 100%;
     border-right: none;
   }
-}
-
-.right-sidebar {
-  width: 350px;
-  padding: 12px 16px;
-
-  @media (max-width: 1280px) {
-    display: none;
-  }
-}
-
-.search-box {
-  position: sticky;
-  top: 0;
-  background-color: #ffffff;
-  padding: 8px 0 16px;
-  z-index: 1;
-}
-
-.search-input {
-  width: 100%;
-  background-color: #eff3f4;
-  border: none;
-  border-radius: 9999px;
-  padding: 12px 16px 12px 48px;
-
-  &:focus {
-    background-color: #ffffff;
-    border: 1px solid #1da1f2;
-    outline: none;
-  }
-}
-
-.trends-card {
-  background-color: #f7f9f9;
-  border-radius: 16px;
-  padding: 16px;
-  margin-top: 16px;
-
-  h3 {
-    font-size: 20px;
-    font-weight: 800;
-    margin: 0 0 16px 0;
-    color: #0f1419;
-  }
-}
-
-.trend-item {
-  padding: 12px 0;
-  cursor: pointer;
-
-  &:hover {
-    background-color: rgba(0, 0, 0, 0.03);
-  }
-}
-
-.trend-category {
-  font-size: 13px;
-  color: #536471;
-  margin-bottom: 2px;
-}
-
-.trend-name {
-  font-size: 15px;
-  font-weight: 700;
-  color: #0f1419;
-  margin-bottom: 2px;
-}
-
-.trend-posts {
-  font-size: 13px;
-  color: #536471;
 }
