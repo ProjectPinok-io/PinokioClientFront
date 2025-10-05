@@ -6,6 +6,7 @@ import { ButtonModule } from 'primeng/button';
 import { Post } from '../../models/post.model';
 import { PostFilterComponent } from '../../components/post-filter/post-filter.component';
 import { OpinionPopoverComponent } from '../../components/opinion-popover/opinion-popover.component';
+import { PostAuditComponent } from '../../components/post-audit.component/post-audit.component';
 
 @Component({
   selector: 'app-landing-page',
@@ -16,6 +17,7 @@ import { OpinionPopoverComponent } from '../../components/opinion-popover/opinio
     PostFilterComponent,
     AvatarModule,
     ButtonModule,
+    PostAuditComponent,
   ],
   templateUrl: './landing-page.component.html',
   styleUrls: ['./landing-page.component.scss'],
