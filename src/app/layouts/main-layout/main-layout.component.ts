@@ -1,11 +1,12 @@
-import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
 import { InputTextModule } from 'primeng/inputtext';
-import { AvatarModule } from 'primeng/avatar';
 import { MenuModule } from 'primeng/menu';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
+import { mockedMenuItems } from '../../constants/mocks';
 
 @Component({
   selector: 'app-main-layout',
@@ -24,13 +25,9 @@ import { NavbarComponent } from '../../components/navbar/navbar.component';
 export class MainLayoutComponent {
   isCollapsed = false;
   isHidden = false;
+  menuItems = mockedMenuItems;
 
-  menuItems = [
-    { label: 'Home', icon: 'pi pi-home' },
-    { label: 'Profile', icon: 'pi pi-user' },
-  ];
-
-  onResize(event: any) {
+  onResize(event: { target: { innerWidth: number } }) {
     this.updateSidebarState(event.target.innerWidth);
   }
 

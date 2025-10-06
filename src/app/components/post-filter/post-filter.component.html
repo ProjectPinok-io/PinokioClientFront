@@ -1,8 +1,9 @@
 <div class="post-filter">
   <div class="sort-section">
     <p-select
-      [options]="sortOptions()"
-      [formControl]="sortControl"
+      [options]="filterService.sortOptions()"
+      [ngModel]="filterService.selectedSort()"
+      (ngModelChange)="filterService.setSort($event)"
       optionLabel="label"
       class="sort-dropdown"
     >
@@ -27,14 +28,14 @@
     <div class="filter-chips">
       <p-chip
         label="Tylko zweryfikowani"
-        [class]="showVerifiedOnly() ? 'chip-active' : 'chip-inactive'"
-        (click)="toggleVerifiedFilter()"
+        [class]="filterService.showVerifiedOnly() ? 'chip-active' : 'chip-inactive'"
+        (click)="filterService.toggleVerified()"
       ></p-chip>
 
       <p-chip
         label="Z obrazami"
-        [class]="contentTypes().includes('images') ? 'chip-active' : 'chip-inactive'"
-        (click)="toggleContentType('images')"
+        [class]="filterService.contentTypes().includes('images') ? 'chip-active' : 'chip-inactive'"
+        (click)="filterService.toggleContentType('images')"
       ></p-chip>
     </div>
 
@@ -42,8 +43,11 @@
       pButton
       type="button"
       icon="pi pi-times"
-      (click)="clearAllFilters()"
-      [disabled]="!showVerifiedOnly() || !contentTypes().includes('images')"
+      size="small"
+      (click)="filterService.clear()"
+      [disabled]="
+        !filterService.showVerifiedOnly() || !filterService.contentTypes().includes('images')
+      "
     >
       Wyczyść wszystkie
     </button>

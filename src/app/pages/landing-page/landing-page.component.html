@@ -1,7 +1,7 @@
 <div class="landing-container">
       <app-post-filter (filterChange)="onFilterChange($event)" />
       <div class="feed">
-        @for (post of displayedPosts(); track post.id) {
+        @for (post of service.displayedPosts(); track post.id) {
           <article>
             <p-card class="post" [style]="{ width: '100%', background: '#fff' }">
               <p-avatar
@@ -31,17 +31,17 @@
                 }
 
                 <div class="post-actions">
-                  <button class="action-btn reply-btn" (click)="onReply(post)">
+                  <button class="action-btn reply-btn" (click)="service.onReply(post)">
                     <i class="pi pi-comment"></i>
                     <span>{{ formatNumber(post.replies) }}</span>
                   </button>
 
-                  <button class="action-btn retweet-btn" (click)="onRetweet(post)">
+                  <button class="action-btn retweet-btn" (click)="service.onRetweet(post)">
                     <i class="pi pi-refresh"></i>
                     <span>{{ formatNumber(post.retweets) }}</span>
                   </button>
 
-                  <button class="action-btn like-btn" (click)="onLike(post)">
+                  <button class="action-btn like-btn" (click)="service.onLike(post)">
                     <i class="pi pi-heart"></i>
                     <span>{{ formatNumber(post.likes) }}</span>
                   </button>
