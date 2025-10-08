@@ -9,7 +9,13 @@
 
       <nav class="nav-menu">
         @for (item of menuItems; track item.label) {
-          <a class="nav-item">
+          <a
+            class="nav-item"
+            (click)="routing.navigateTo(item.routerLink)"
+            (keydown.enter)="routing.navigateTo(item.routerLink)"
+            tabindex="0"
+            aria-label="{{ item.label }}"
+          >
             <i [class]="item.icon"></i>
             <span>{{ item.label }}</span>
           </a>

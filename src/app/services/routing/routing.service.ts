@@ -1,15 +1,13 @@
 import { Location } from '@angular/common';
-import { Injectable } from '@angular/core';
+import { inject, Injectable } from '@angular/core';
 import { NavigationExtras, Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root',
 })
 export class RoutingService {
-  constructor(
-    private router: Router,
-    private location: Location,
-  ) {}
+  private router = inject(Router);
+  private location = inject(Location);
 
   goBack(): void {
     this.location.back();
@@ -23,7 +21,7 @@ export class RoutingService {
     this.router.navigate(['/']);
   }
 
-  navigateTo(path: string | any[], extras?: NavigationExtras): void {
+  navigateTo(path: string | string[], extras?: NavigationExtras): void {
     this.router.navigate(Array.isArray(path) ? path : [path], extras);
   }
 }

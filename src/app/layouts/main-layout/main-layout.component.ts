@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AvatarModule } from 'primeng/avatar';
 import { ButtonModule } from 'primeng/button';
@@ -7,6 +7,7 @@ import { InputTextModule } from 'primeng/inputtext';
 import { MenuModule } from 'primeng/menu';
 import { NavbarComponent } from '../../components/navbar/navbar.component';
 import { mockedMenuItems } from '../../constants/mocks';
+import { RoutingService } from '../../services/routing/routing.service';
 
 @Component({
   selector: 'app-main-layout',
@@ -23,6 +24,7 @@ import { mockedMenuItems } from '../../constants/mocks';
   styleUrls: ['./main-layout.component.scss'],
 })
 export class MainLayoutComponent {
+  routing = inject(RoutingService);
   isCollapsed = false;
   isHidden = false;
   menuItems = mockedMenuItems;

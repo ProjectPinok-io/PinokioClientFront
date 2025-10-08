@@ -81,6 +81,6 @@ export const mockedPosts: Post[] = [
 ];
 
 export const mockedMenuItems = [
-  { label: 'Home', icon: 'pi pi-home' },
-  { label: 'Profile', icon: 'pi pi-user' },
+  { label: 'Home', icon: 'pi pi-home', routerLink: '/' },
+  { label: 'Profile', icon: 'pi pi-user', routerLink: '/profile' },
 ];

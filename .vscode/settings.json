@@ -1,6 +1,7 @@
 {
   "eslint.useFlatConfig": true,
   "eslint.validate": ["typescript", "html"],
+  "files.eol": "\n",
   "editor.codeActionsOnSave": {
     "source.addMissingImports": "always",
     "source.organizeImports": "always"
